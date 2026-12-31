@@ -1,0 +1,31 @@
+
+name: Sequential Jobs Workflow
+
+on: push
+
+jobs:
+  job1:
+    name: First Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print first message
+        run: echo "This is Job 1"
+
+  job2:
+    name: Second Job
+    runs-on: ubuntu-latest
+    needs: job1
+
+    steps:
+      - name: Print second message
+        run: echo "This is Job 2"
+
+  job3:
+    name: Third Job
+    runs-on: ubuntu-latest
+    needs: job2
+
+    steps:
+      - name: Print third message
+        run: echo "This is Job 3"
